@@ -14,7 +14,6 @@ BREW_PACKAGES=(
     certifi
     aws-sam-cli
     awscli
-    biome
     blueutil
     cloudflared
     cmake
