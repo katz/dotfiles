@@ -32,6 +32,16 @@
 			"matchStrings": [ "OPENCODE_VERSION=\"(?<currentValue>[^\"]+)\"" ],
 			"datasourceTemplate": "npm",
 			"depNameTemplate": "@opencode/cli"
+		},
+		{
+			// cloudflare/security-audit-skill は tag / release が無いため main の commit SHA を追従する
+			"customType": "regex",
+			"description": "security-audit skill の commit SHA を cloudflare/security-audit-skill の main で追従する",
+			"managerFilePatterns": [ "/^install/common/security-audit\\.sh$/" ],
+			"matchStrings": [ "SECURITY_AUDIT_COMMIT=\"(?<currentDigest>[0-9a-f]{40})\"" ],
+			"datasourceTemplate": "github-digest",
+			"depNameTemplate": "cloudflare/security-audit-skill",
+			"currentValueTemplate": "main"
 		}
 	]
 }
