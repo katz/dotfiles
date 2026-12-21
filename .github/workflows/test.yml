@@ -111,6 +111,12 @@ jobs:
           fi
 
       - name: Verify dotfiles were applied
+        env:
+          SYSTEM: ${{ matrix.system }}
         run: |
           [ -f "${HOME}/.gitconfig" ] && echo "✓ .gitconfig exists" || (echo "✗ .gitconfig missing" && exit 1)
           [ -f "${HOME}/.zshrc" ]    && echo "✓ .zshrc exists"    || (echo "✗ .zshrc missing" && exit 1)
+          if [ "${SYSTEM}" = "client" ]; then
+            [ -f "${HOME}/.claude/skills/security-audit/SKILL.md" ]            && echo "✓ claude security-audit skill exists" || (echo "✗ claude security-audit skill missing" && exit 1)
+            [ -f "${HOME}/.config/opencode/skills/security-audit/SKILL.md" ]   && echo "✓ opencode security-audit skill exists" || (echo "✗ opencode security-audit skill missing" && exit 1)
+          fi
