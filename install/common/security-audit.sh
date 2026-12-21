@@ -9,10 +9,13 @@ fi
 # 更新は Renovate (github-digest) で追従する。
 readonly SECURITY_AUDIT_REPO="cloudflare/security-audit-skill"
 readonly SECURITY_AUDIT_COMMIT="ff8913ca900023b4b50b7d0db54fb9c321d7d29f"
-readonly SECURITY_AUDIT_SKILL_DIRS=(
+# bash 3.2 (macOS) では function 内で `readonly ARR=(...)` と書くと配列がローカル扱いになり、
+# bats の setup() から source した場合に teardown から参照できないため、代入後に readonly を付ける。
+SECURITY_AUDIT_SKILL_DIRS=(
     "${HOME}/.config/opencode/skills"
     "${HOME}/.claude/skills"
 )
+readonly SECURITY_AUDIT_SKILL_DIRS
 
 function install_security_audit() {
     local tmp_dir
